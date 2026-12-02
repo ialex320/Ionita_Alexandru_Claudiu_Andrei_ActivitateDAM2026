@@ -4,8 +4,23 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 import androidx.annotation.NonNull;
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
 
+@Entity(tableName = "Avion")
 public class Avion implements Parcelable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+
+    @ColumnInfo(name="model")
+    String modelAvion;
+    private int nrLocuri;
+    private String companie;
+    private String tip;
+    private boolean areWifi;
+    private boolean esteInServiciu;
+    private float rating;
     public Avion() {
     }
     public Avion(String modelAvion, String companie, int nrLocuri, String tip, boolean areWifi, boolean esteInServiciu, float rating) {
@@ -40,6 +55,13 @@ public class Avion implements Parcelable {
         }
     };
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
     public String getModelAvion() {
         return modelAvion;
     }
@@ -108,14 +130,6 @@ public class Avion implements Parcelable {
                 ", rating=" + rating +
                 '}';
     }
-
-    private String modelAvion;
-    private int nrLocuri;
-    private String companie;
-    private String tip;
-    private boolean areWifi;
-    private boolean esteInServiciu;
-    private float rating;
 
     @Override
     public int describeContents() {
