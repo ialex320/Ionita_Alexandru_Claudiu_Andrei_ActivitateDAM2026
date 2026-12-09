@@ -17,6 +17,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
 public class AdaugaAvionActivity extends AppCompatActivity {
 
     @Override
@@ -80,7 +84,22 @@ public class AdaugaAvionActivity extends AppCompatActivity {
             setResult(RESULT_OK, it);
         } else {
             MainActivity.database.avionDAO().insertAvion(avion);
+            salveazaInFisier(avion);
         }
         finish();
+    }
+
+    private void salveazaInFisier(Avion avion)
+    {
+        FileOutputStream fos;
+        try {
+            fos = openFileOutput("fisier", MODE_APPEND);
+            fos.write((avion.toString() + "\n").getBytes());
+            fos.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

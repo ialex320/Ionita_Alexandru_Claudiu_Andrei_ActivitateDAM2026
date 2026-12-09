@@ -1,6 +1,7 @@
 package com.example.seminar10;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -48,9 +49,14 @@ public class ListaAvioaneActivity extends AppCompatActivity {
         });
 
         lv.setOnItemLongClickListener((parent, view, position, id) -> {
-            MainActivity.database.avionDAO().delete(avioane.get(position));
-            avioane.remove(position);
-            adapter.notifyDataSetChanged();
+            SharedPreferences sp = getSharedPreferences("favorite", MODE_PRIVATE);
+            int nrFavorite = sp.getInt("nrFavorite", 0);
+
+            SharedPreferences.Editor editor = sp.edit();
+            editor.putString("favorit"+ nrFavorite, avioane.get(position).toString());
+            editor.putInt("nrFavorite", nrFavorite + 1);
+            editor.commit();
+            Toast.makeText(this, "Adaugat la favorite", Toast.LENGTH_SHORT).show();
             return true;
         });
     }

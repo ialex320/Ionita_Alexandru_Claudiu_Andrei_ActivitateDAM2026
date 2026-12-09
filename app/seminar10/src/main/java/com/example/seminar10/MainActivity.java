@@ -12,7 +12,15 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.room.Room;
 
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.List;
+
+import kotlin.TuplesKt;
 
 public class MainActivity extends AppCompatActivity {
     public static AvionDatabase database;
@@ -52,6 +60,33 @@ public class MainActivity extends AppCompatActivity {
 
     public void afiseazaLista(View view) {
         Intent it = new Intent(this, ListaAvioaneActivity.class);
+        startActivity(it);
+    }
+
+    public void citesteDinFisier(View view)
+    {
+        try {
+            FileInputStream fis = openFileInput("fisier");
+            InputStreamReader isr = new InputStreamReader(fis);
+            BufferedReader reader = new BufferedReader(isr);
+            String mesaj = "";
+            String linie = reader.readLine();
+            while (linie != null) {
+                mesaj = mesaj + linie + "\n";
+                linie = reader.readLine();
+            }
+            Toast.makeText(this, mesaj, Toast.LENGTH_LONG).show();
+            fis.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void deschideFavorite(View view)
+    {
+        Intent it = new Intent(this, FavoriteActivity.class);
         startActivity(it);
     }
 }

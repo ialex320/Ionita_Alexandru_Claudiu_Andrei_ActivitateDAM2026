@@ -38,6 +38,7 @@ public class Avion implements Parcelable {
     }
 
     @Ignore Avion(Parcel in) {
+        id = in.readInt();
         modelAvion = in.readString();
         nrLocuri = in.readInt();
         companie = in.readString();
@@ -142,6 +143,7 @@ public class Avion implements Parcelable {
 
     @Override
     public void writeToParcel(@NonNull Parcel dest, int flags) {
+        dest.writeInt(id);
         dest.writeString(modelAvion);
         dest.writeInt(nrLocuri);
         dest.writeString(companie);
